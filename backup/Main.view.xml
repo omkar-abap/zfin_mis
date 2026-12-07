@@ -1,0 +1,13 @@
+<mvc:View
+  controllerName="zfinmis.ext.view.Main"
+  xmlns:mvc="sap.ui.core.mvc"
+  xmlns="sap.m">
+
+  <!-- Menu and the nine sections are created in Main.controller.js.
+       Page scrolling is off: the left menu and the content area scroll on their own. -->
+  <Page id="page" showHeader="false" enableScrolling="false" class="misPage">
+    <content>
+      <HBox id="misRoot" width="100%" height="100%" renderType="Bare" alignItems="Stretch"/>
+    </content>
+  </Page>
+</mvc:View>

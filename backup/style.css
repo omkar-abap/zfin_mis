@@ -1,0 +1,156 @@
+@charset "UTF-8";
+
+/* ===== Theme colours: change here only ===== */
+:root {
+  --misBrand: #2a5596;      /* Run button, active menu, accents */
+  --misBrandSoft: #e8eefa;  /* light tint of brand */
+  --misText: #1f2d44;
+  --misMuted: #475874;
+  --misLine: #dfe6f2;
+}
+
+/* ===== Page ===== */
+.misPage { background: #eef2f9 !important; }
+
+/* content area scrolls on its own */
+.misMain {
+  flex: 1 1 0; min-width: 0; min-height: 0; height: 100%;
+  box-sizing: border-box; padding: 0.5rem 0.25rem 1.5rem;
+  overflow-y: auto; overflow-x: hidden;
+  scrollbar-width: thin; scrollbar-color: #c5d0e3 transparent;
+}
+.misMain::-webkit-scrollbar { width: 8px; }
+.misMain::-webkit-scrollbar-thumb { background: #c5d0e3; border-radius: 8px; }
+
+.misTop { padding: 0.5rem 1rem 0; row-gap: 0.4rem; }
+.misViewTitle { padding: 0.6rem 1rem 0; color: var(--misBrand); }
+
+/* ===== Top bar: status, last updated, refresh ===== */
+.misStatus.sapMText {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  border-radius: 999px; padding: 0.15rem 0.75rem; border: 1px solid;
+  font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+}
+.misStatus.sapMText::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.misStatusOk.sapMText { background: #e8f7ef; color: #1c7a4a; border-color: #9fd8b8; }
+.misStatusErr.sapMText { background: #fdecea; color: #b0443a; border-color: #f0b7b1; }
+.misStatusBusy.sapMText::before { animation: misPulse 1s ease-in-out infinite; }
+@keyframes misPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+.misUpdated { color: #5b6b84; font-size: 0.8rem; margin: 0 0.75rem 0 0.6rem; white-space: nowrap; }
+.misRefresh .sapMBtnInner {
+  background: #ffffff !important; border: 1px solid #cdd8ea !important;
+  border-radius: 0.6rem !important; box-shadow: none !important;
+}
+.misRefresh .sapMBtnContent { color: var(--misText) !important; font-weight: 600; }
+.misSpinner { margin: 0 0.5rem; }
+
+/* ===== Left menu (light, own scroll bar) ===== */
+.misSide {
+  flex: 0 0 15rem; width: 15rem; box-sizing: border-box;
+  height: 100%; min-height: 0; overflow-y: auto; overflow-x: hidden;
+  background: #ffffff !important; border-right: 1px solid var(--misLine);
+  padding: 1rem 0.65rem 2rem; gap: 0.2rem;
+  scrollbar-width: thin; scrollbar-color: #c5d0e3 transparent;
+}
+.misSide::-webkit-scrollbar { width: 6px; }
+.misSide::-webkit-scrollbar-thumb { background: #c5d0e3; border-radius: 6px; }
+.misBrand {
+  color: var(--misBrand) !important; font-size: 1.2rem !important; font-weight: 700;
+  padding: 0 0.5rem 0;
+}
+.misBrandSub { color: #8a9bb8 !important; font-size: 0.72rem !important; padding: 0 0.5rem 0.6rem; letter-spacing: 0.02em; }
+.misNav { margin-top: 0.6rem !important; }
+.misNav .sapMBtnInner {
+  background: var(--misBrandSoft) !important; border: 1px solid #c9d7f0 !important;
+  color: var(--misBrand) !important; font-weight: 700; text-align: left;
+  border-radius: 0.6rem !important; box-shadow: none !important;
+}
+.misNavActive .sapMBtnInner {
+  background: var(--misBrand) !important; border-color: var(--misBrand) !important; color: #ffffff !important;
+}
+.misNavActive .sapMBtnContent { color: #ffffff !important; }
+.misMini .sapMBtnInner {
+  background: #ffffff !important; border: 1px solid #c9d7f0 !important;
+  color: var(--misBrand) !important; font-size: 0.72rem; margin-right: 0.4rem;
+}
+.misCheck .sapMCbLabel { color: var(--misText) !important; font-size: 0.8rem; }
+
+/* ===== Panels: slim, light border in the section colour (--misC set from JS) ===== */
+.misPanel {
+  --misC: #2a5fb4;
+  border-radius: 0.9rem !important;
+  border: 1px solid color-mix(in srgb, var(--misC) 28%, #ffffff) !important;
+  border-top: 3px solid color-mix(in srgb, var(--misC) 45%, #ffffff) !important;
+  background: #ffffff !important; box-shadow: none !important;
+  overflow: hidden;
+}
+.misPanel .sapMPanelHdr, .misPanel .sapMPanelWrappingDivTb { font-weight: 700; color: var(--misText); }
+.misPanel .sapMPanelContent { overflow-x: hidden !important; }
+
+/* ===== Filters ===== */
+.misFilterRow { margin-bottom: 0.6rem; }
+.misFilterField { margin-right: 1rem; margin-bottom: 0.4rem; }
+.misFilterField .sapMLabel { font-size: 0.78rem; color: var(--misMuted); }
+.misFilterField .sapMInputBaseContentWrapper {
+  border-radius: 0.6rem !important; background: #f9fbfe !important; border: 1px solid #cdd8ea !important;
+}
+.misGrey .sapMInputBaseContentWrapper { background: #eef1f7 !important; }
+.misInfo { background: #ebeff5; border-radius: 12px; padding: 2px 10px; color: #3f4f66; }
+.misRun .sapMBtnInner { background: var(--misBrand) !important; border-color: var(--misBrand) !important; color: #fff !important; font-weight: 700; }
+.misExport .sapMBtnInner { background: #1f6f47 !important; border-color: #1f6f47 !important; color: #fff !important; font-weight: 700; }
+.misExport .sapMBtnIcon, .misExport .sapMBtnContent, .misRun .sapMBtnContent { color: #fff !important; }
+
+/* ===== Report table ===== */
+.misWrap {
+  width: 100%; box-sizing: border-box; overflow: hidden; color: var(--misText);
+  border: 1px solid var(--misLine); border-radius: 0.7rem; background: #ffffff;
+}
+
+/* ===== Graphical view: light colours, larger text ===== */
+.misCharts { color: var(--misText); font-size: 14px; }
+.misNote { background: #fff0c2; color: #574200; border-radius: 0.5rem; padding: 0.5rem 0.9rem; margin-bottom: 0.7rem; font-size: 13px; }
+.misRow { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 0.75rem; }
+.misTopRow { align-items: stretch; }
+
+.misCardSide { flex: 1 1 300px; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; grid-auto-rows: 1fr; gap: 0.75rem; }
+.misCardSide .misCard:last-child:nth-child(odd) { grid-column: span 2; }
+.misCard { border-radius: 0.8rem; padding: 0.8rem 1rem; display: flex; flex-direction: column; justify-content: center; min-width: 0; }
+.misCardLabel { font-size: 13px; font-weight: 600; }
+.misCardValue { font-size: 1.7rem; font-weight: 700; margin: 0.25rem 0 0.4rem; line-height: 1.15; }
+.misCardNote { align-self: flex-start; font-size: 11px; background: rgba(255, 255, 255, 0.65); border-radius: 1rem; padding: 0.1rem 0.6rem; }
+
+.misBox { border: 1px solid var(--misLine); border-radius: 0.8rem; padding: 0.8rem 1rem; min-width: 0; box-sizing: border-box; background: #ffffff; }
+.misWide { flex: 1.5 1 360px; display: flex; flex-direction: column; }
+.misNarrow { flex: 1 1 240px; }
+.misMid { flex: 1.2 1 260px; }
+.misTitle { font-weight: 700; font-size: 15px; margin-bottom: 0.5rem; }
+
+.misLegendLine { display: flex; gap: 1rem; font-size: 12.5px; margin-bottom: 1.2rem; }
+.misKey { display: flex; align-items: center; gap: 0.35rem; }
+.misSwatch { width: 11px; height: 11px; border-radius: 3px; flex: none; }
+
+.misPlot { display: flex; align-items: flex-end; gap: 1rem; height: 190px; border-bottom: 1px solid #c5d0e3; }
+.misBarGroup { flex: 1; height: 100%; display: flex; align-items: flex-end; justify-content: center; gap: 5px; min-width: 0; }
+.misBar { width: 34%; max-width: 34px; position: relative; border-radius: 6px 6px 0 0; }
+.misBarText { position: absolute; top: -18px; left: -18px; right: -18px; text-align: center; font-size: 12px; white-space: nowrap; }
+.misAxis { display: flex; gap: 1rem; margin-top: 0.4rem; }
+.misAxis > div { flex: 1; min-width: 0; text-align: center; font-size: 12.5px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.misDonut { position: relative; width: 140px; height: 140px; margin: 0.3rem auto 0.8rem; }
+.misDonut svg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; }
+.misHole { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); text-align: center; }
+.misHoleValue { font-size: 1.05rem; font-weight: 700; }
+.misHoleText { font-size: 11px; color: var(--misMuted); }
+
+.misLegend { display: flex; align-items: center; gap: 0.5rem; margin: 0.3rem 0; font-size: 13px; }
+.misGrow { flex: 1; }
+.misBold { font-weight: 700; }
+
+.misHRow { display: flex; align-items: center; gap: 0.7rem; margin: 0.65rem 0; }
+.misHLabel { width: 4.5rem; font-size: 13px; }
+.misHValue { width: 6rem; text-align: right; font-weight: 700; font-size: 13px; }
+.misTrack { flex: 1; height: 10px; border-radius: 8px; background: #edf1f8; overflow: hidden; }
+.misThin { flex: none; height: 8px; margin-bottom: 0.65rem; }
+.misFill { height: 100%; border-radius: 8px; }
+
+.misSummary { background: #f3f6fc; border: 1px solid var(--misLine); border-radius: 0.8rem; padding: 0.7rem 1rem; font-size: 13px; line-height: 1.5; }
