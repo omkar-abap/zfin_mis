@@ -8,3 +8,8 @@ mta-*
 resources
 archive.zip
 .*_mta_build_tmpzfin_mis.tar
+zfin_mis.tar
+
+zfin_mis.tar
+dist/
+archive.zip
